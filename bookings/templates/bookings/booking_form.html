@@ -1,0 +1,18 @@
+{% extends "bookings/base.html" %}
+
+{% block title %}Book an Appointment{% endblock %}
+
+{% block content %}
+<section class="booking-form" aria-labelledby="booking-heading">
+    <div class="booking-heading">
+        <p class="eyebrow">Your visit</p>
+        <h1 id="booking-heading">Book an appointment</h1>
+        <p>Choose a service and a time that works for you.</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Confirm appointment</button>
+    </form>
+</section>
+{% endblock %}

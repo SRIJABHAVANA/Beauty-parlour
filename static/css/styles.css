@@ -1,0 +1,447 @@
+:root {
+    color-scheme: light;
+    --ink: #33292b;
+    --muted: #74676a;
+    --rose: #8d3f55;
+    --rose-dark: #713044;
+    --line: #eee3e1;
+    --surface: #fff;
+    --page: #fffaf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.site-header,
+main {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--page);
+}
+
+.brand {
+    color: var(--ink);
+    font-size: 1.55rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-link,
+.nav-button {
+    color: var(--rose);
+    font-size: 0.94rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.nav-button {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.55rem;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 1.05rem;
+    transition: background-color 160ms ease;
+}
+
+.nav-button:hover {
+    background: var(--rose-dark);
+}
+
+main {
+    padding: 1.25rem 2rem 4rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 380px;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #f3e8e5;
+}
+
+.hero-content {
+    align-self: center;
+    padding: 3rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.7rem;
+    color: #9c5665;
+    font-size: 0.76rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 470px;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.hero-copy {
+    max-width: 420px;
+    margin: 1rem 0 1.5rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.primary-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    background: var(--rose-dark);
+}
+
+.hero-side {
+    position: relative;
+    min-width: 0;
+    height: 340px;
+    margin: 1rem;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.hero-side > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-side .primary-button {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    margin: 0;
+    box-shadow: 0 4px 14px rgb(51 41 43 / 20%);
+}
+
+.dashboard {
+    padding-top: 3.5rem;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 0.45rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+
+.section-copy {
+    max-width: 390px;
+    margin: 0 0 0.15rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.service-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 5px 18px rgb(75 43 48 / 4%);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgb(75 43 48 / 9%);
+}
+
+.service-card > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+}
+
+.card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.card-content h3 {
+    margin: 0 0 0.4rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.card-content p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.service-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: auto;
+    color: var(--rose);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-card a:hover {
+    color: var(--rose-dark);
+}
+
+.booking-form {
+    max-width: 700px;
+    margin: 1.5rem auto 0;
+    padding: 2.4rem;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgb(75 43 48 / 5%);
+}
+
+.booking-heading {
+    margin-bottom: 1.75rem;
+}
+
+.booking-heading h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.booking-heading > p:last-child {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.booking-form form {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.booking-form form p {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+}
+
+.booking-form label {
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 650;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #ded2d0;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.booking-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: var(--rose);
+    outline: 3px solid rgb(141 63 85 / 14%);
+}
+
+.booking-form .errorlist {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: #b42318;
+    font-size: 0.88rem;
+}
+
+button {
+    width: fit-content;
+    min-height: 46px;
+    margin-top: 0.35rem;
+    padding: 0.7rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rose);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+button:hover {
+    background: var(--rose-dark);
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        min-height: 72px;
+        padding: 0.9rem 1.1rem;
+    }
+
+    .brand {
+        font-size: 1.25rem;
+    }
+
+    .site-header nav {
+        gap: 0.9rem;
+    }
+
+    .nav-button {
+        min-height: 46px;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    main {
+        padding: 0.75rem 1.1rem 2.5rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        border-radius: 18px;
+    }
+
+    .hero-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.25rem, 10vw, 3.2rem);
+    }
+
+    .hero-side {
+        height: 270px;
+        margin: 0 1rem 1rem;
+    }
+
+    .dashboard {
+        padding-top: 2.5rem;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-copy {
+        margin-top: 0.65rem;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .service-card > img {
+        aspect-ratio: 1.75;
+    }
+
+    .booking-form {
+        margin-top: 1rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 560px) and (max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
