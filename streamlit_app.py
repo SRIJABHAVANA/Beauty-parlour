@@ -86,24 +86,24 @@ initialize_database(database_file)
 
 st.html("""
 <style>
-.st-key-hero-photo,
-.st-key-about-photo {
-    background: linear-gradient(145deg, #F8E3E8 0%, #FDF0ED 100%);
+.st-key-hero-panel,
+.st-key-about-panel {
+    background: linear-gradient(135deg, #F7E1E7 0%, #FDF0ED 100%);
     border: 1px solid #E5C2CD;
-    border-radius: 1.1rem;
-    padding: 0.55rem;
+    border-radius: 1.4rem;
+    padding: 1.25rem 1.5rem;
 }
 
-.st-key-hero-photo img,
-.st-key-about-photo img {
-    border-radius: 0.7rem;
+.st-key-hero-panel img,
+.st-key-about-panel img {
+    border-radius: 0.75rem;
 }
 </style>
 """)
 
-brand, navigation = st.columns([1, 2], vertical_alignment="center")
+brand, navigation = st.columns([1.25, 2], vertical_alignment="center")
 with brand:
-    st.subheader("Beauty Parlour")
+    st.header("Beauty Parlour")
 with navigation:
     with st.container(horizontal=True, horizontal_alignment="right", gap="small"):
         st.button(
@@ -133,7 +133,7 @@ with navigation:
         )
 
 if st.session_state["current_page"] == "Home":
-    with st.container(border=True):
+    with st.container(key="hero-panel"):
         hero_copy, hero_image = st.columns(
             [1.1, 0.9],
             gap="large",
@@ -147,7 +147,7 @@ if st.session_state["current_page"] == "Home":
                 "Find your feel-good moment at our salon."
             )
 
-        with hero_image.container(border=True, key="hero-photo"):
+        with hero_image:
             st.image(
                 BASE_DIR / "static" / "images" / "hero.jpg",
                 width="stretch",
@@ -160,26 +160,31 @@ if st.session_state["current_page"] == "Home":
 
 elif st.session_state["current_page"] == "About":
     st.title("About our salon")
-    about_copy, about_image = st.columns([1.1, 0.9], gap="large", vertical_alignment="center")
-    with about_copy:
-        st.write(
-            "Beauty Parlour brings together facial, hair, bridal makeup, and manicure "
-            "services in one place. Choose a treatment, select a time that suits you, "
-            "and book your visit online."
+    with st.container(key="about-panel"):
+        about_copy, about_image = st.columns(
+            [1.1, 0.9],
+            gap="large",
+            vertical_alignment="center",
         )
-        st.button(
-            "Book an appointment",
-            key="about_book",
-            type="primary",
-            on_click=open_booking,
-            args=(None,),
-        )
-    with about_image.container(border=True, key="about-photo"):
-        st.image(
-            BASE_DIR / "static" / "images" / "hero.jpg",
-            width="stretch",
-            alt="A client relaxing during a facial treatment",
-        )
+        with about_copy:
+            st.write(
+                "Beauty Parlour brings together facial, hair, bridal makeup, and manicure "
+                "services in one place. Choose a treatment, select a time that suits you, "
+                "and book your visit online."
+            )
+            st.button(
+                "Book an appointment",
+                key="about_book",
+                type="primary",
+                on_click=open_booking,
+                args=(None,),
+            )
+        with about_image:
+            st.image(
+                BASE_DIR / "static" / "images" / "hero.jpg",
+                width="stretch",
+                alt="A client relaxing during a facial treatment",
+            )
 
 elif st.session_state["current_page"] == "Services":
     st.title("Our services")
