@@ -1,0 +1,187 @@
+from datetime import date, time
+from pathlib import Path
+import re
+
+import streamlit as st
+
+from booking_store import SERVICE_CHOICES, database_path, initialize_database, save_booking
+
+
+BASE_DIR = Path(__file__).resolve().parent
+SERVICES = [
+    {
+        "name": "Facial",
+        "description": "Refresh and rejuvenate your skin.",
+        "image": "facial.jpg",
+        "alt": "A client receiving a facial treatment",
+        "key": "facial",
+    },
+    {
+        "name": "Hair Styling",
+        "description": "Modern cuts and elegant styling.",
+        "image": "hair.jpg",
+        "alt": "Long, styled hair",
+        "key": "hair",
+    },
+    {
+        "name": "Bridal Makeup",
+        "description": "Complete looks for your special day.",
+        "image": "bridal.jpg",
+        "alt": "A couple on their wedding day",
+        "key": "bridal",
+    },
+    {
+        "name": "Manicure",
+        "description": "Give your hands a polished, refreshing finish.",
+        "image": "manicure.jpg",
+        "alt": "A manicure with nail art",
+        "key": "manicure",
+    },
+]
+
+
+def open_booking(service: str | None = None) -> None:
+    st.session_state["booking_open"] = True
+    st.session_state["booking_service"] = service
+    st.session_state["last_booking"] = None
+
+
+st.set_page_config(
+    page_title="Beauty Parlour",
+    page_icon=":material/spa:",
+    layout="wide",
+)
+
+st.session_state.setdefault("booking_open", False)
+st.session_state.setdefault("booking_service", None)
+st.session_state.setdefault("last_booking", None)
+
+database_file = database_path()
+initialize_database(database_file)
+
+st.title("Beauty Parlour")
+
+hero_copy, hero_image = st.columns([1.1, 0.9], gap="large", vertical_alignment="center")
+with hero_copy:
+    st.caption("WELCOME TO OUR SALON")
+    st.header("Beauty, care and confidence")
+    st.write(
+        "Thoughtful treatments, expert hands, and a little time just for you. "
+        "Find your feel-good moment at our salon."
+    )
+
+with hero_image:
+    st.image(
+        BASE_DIR / "static" / "images" / "hero.jpg",
+        width="stretch",
+        alt="A client relaxing during a facial treatment",
+    )
+    st.button(
+        "Book a slot",
+        key="hero_book",
+        type="primary",
+        on_click=open_booking,
+        args=(None,),
+        width="content",
+    )
+
+if st.session_state["booking_open"]:
+    st.subheader("Book an appointment")
+    with st.container(border=True):
+        with st.form("booking_form"):
+            name = st.text_input("Name", key="booking_name")
+            phone = st.text_input("Phone", key="booking_phone")
+            email = st.text_input("Email (optional)", key="booking_email")
+            service = st.selectbox(
+                "Service",
+                options=SERVICE_CHOICES,
+                index=None,
+                placeholder="Choose a service",
+                key="booking_service",
+            )
+            appointment_date = st.date_input(
+                "Appointment date",
+                value=date.today(),
+                key="booking_date",
+            )
+            appointment_time = st.time_input(
+                "Appointment time",
+                value=time(10, 0),
+                key="booking_time",
+            )
+            notes = st.text_area("Notes (optional)", key="booking_notes")
+            submitted = st.form_submit_button(
+                "Confirm appointment",
+                type="primary",
+                key="submit_booking",
+            )
+
+    if submitted:
+        if not name.strip() or not phone.strip() or service is None:
+            st.error("Enter your name and phone number, and choose a service.")
+        elif email and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) is None:
+            st.error("Enter a valid email address or leave the email field blank.")
+        else:
+            booking_id = save_booking(
+                database_file,
+                name=name.strip(),
+                phone=phone.strip(),
+                email=email.strip(),
+                service=service,
+                appointment_date=appointment_date,
+                appointment_time=appointment_time,
+                notes=notes.strip(),
+            )
+            st.session_state["booking_open"] = False
+            st.session_state["last_booking"] = {
+                "id": booking_id,
+                "name": name.strip(),
+                "service": service,
+                "date": appointment_date,
+                "time": appointment_time,
+            }
+            date_label = appointment_date.strftime("%B %d, %Y").replace(" 0", " ")
+            st.success("Your appointment is booked.")
+            st.write(
+                f"{service} for {name.strip()} on "
+                f"{date_label} at "
+                f"{appointment_time.strftime('%I:%M %p')}."
+            )
+
+elif st.session_state["last_booking"]:
+    booking = st.session_state["last_booking"]
+    with st.container(border=True):
+        st.success(f"Appointment confirmed for {booking['name']}.")
+        date_label = booking["date"].strftime("%B %d, %Y").replace(" 0", " ")
+        st.write(
+            f"{booking['service']} on {date_label} "
+            f"at {booking['time'].strftime('%I:%M %p')}."
+        )
+        st.button(
+            "Book another appointment",
+            key="book_another",
+            on_click=open_booking,
+            args=(None,),
+        )
+
+st.header("Explore our services")
+st.write("A little care goes a long way. Find the treatment that feels right for you.")
+
+for row_start in range(0, len(SERVICES), 2):
+    service_columns = st.columns(2, gap="large")
+    for column, item in zip(service_columns, SERVICES[row_start : row_start + 2]):
+        with column.container(border=True):
+            st.image(
+                BASE_DIR / "static" / "images" / item["image"],
+                width="stretch",
+                alt=item["alt"],
+            )
+            st.subheader(item["name"])
+            st.write(item["description"])
+            st.button(
+                "Book this service",
+                key=f"book_{item['key']}",
+                icon=":material/arrow_forward:",
+                on_click=open_booking,
+                args=(item["name"],),
+            )

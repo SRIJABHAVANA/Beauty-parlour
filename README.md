@@ -1,39 +1,38 @@
 # Beauty Parlour Booking
 
-A Django web application for browsing salon services and booking appointments.
-
-## Requirements
-
-- Python 3.10 or newer
-- Django 5.2
+A Streamlit app for exploring salon treatments and booking appointments.
 
 ## Run locally
+
+Requires Python 3.10 or newer.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+streamlit run streamlit_app.py
 ```
 
-Open <http://127.0.0.1:8000/> in your browser. The booking form lets customers
-choose Facial, Hair Styling, Bridal Makeup, or Manicure.
+The app is then available at <http://localhost:8501/>.
 
-## Configuration
+## Services
 
-For local development, the project uses a development-only secret key. Before
-deploying, set these environment variables:
+- Facial
+- Hair Styling
+- Bridal Makeup
+- Manicure
 
-- `DJANGO_SECRET_KEY`: a unique, private Django secret key
-- `DJANGO_DEBUG`: set to `False`
-- `DJANGO_ALLOWED_HOSTS`: comma-separated host names for the deployment
+Bookings are stored in the local `db.sqlite3` file. The database is excluded
+from Git, and the app creates the booking table automatically when it starts.
+On Streamlit Community Cloud, local files are not durable across all app
+restarts; use an external database if bookings must be retained permanently.
 
-The local SQLite database is intentionally excluded from Git. Run migrations
-after deployment to create the database schema.
+## Deploy to Streamlit Community Cloud
 
-## Hosting
+1. Push this repository to GitHub.
+2. In Streamlit Community Cloud, create an app from this repository's `main`
+   branch and set the app file to `streamlit_app.py`.
+3. Deploy the app.
 
-This is a Django application, not a Streamlit app. Streamlit Community Cloud
-does not run Django projects directly; use a hosting service that supports
-Django/WSGI or ASGI.
+The previous Django app has been converted to Streamlit; run it with
+`streamlit run streamlit_app.py`, not `manage.py`.

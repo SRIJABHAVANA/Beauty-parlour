@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#8D3F55"
+backgroundColor = "#FFFAF8"
+secondaryBackgroundColor = "#F3E8E5"
+textColor = "#33292B"
+borderColor = "#EEE3E1"
+baseRadius = "medium"
+buttonRadius = "large"
+font = "sans-serif"
