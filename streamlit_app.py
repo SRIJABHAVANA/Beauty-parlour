@@ -84,6 +84,23 @@ st.session_state.setdefault("last_booking", None)
 database_file = database_path()
 initialize_database(database_file)
 
+st.html("""
+<style>
+.st-key-hero-photo,
+.st-key-about-photo {
+    background: linear-gradient(145deg, #F8E3E8 0%, #FDF0ED 100%);
+    border: 1px solid #E5C2CD;
+    border-radius: 1.1rem;
+    padding: 0.55rem;
+}
+
+.st-key-hero-photo img,
+.st-key-about-photo img {
+    border-radius: 0.7rem;
+}
+</style>
+""")
+
 brand, navigation = st.columns([1, 2], vertical_alignment="center")
 with brand:
     st.subheader("Beauty Parlour")
@@ -130,7 +147,7 @@ if st.session_state["current_page"] == "Home":
                 "Find your feel-good moment at our salon."
             )
 
-        with hero_image.container(border=True):
+        with hero_image.container(border=True, key="hero-photo"):
             st.image(
                 BASE_DIR / "static" / "images" / "hero.jpg",
                 width="stretch",
@@ -157,7 +174,7 @@ elif st.session_state["current_page"] == "About":
             on_click=open_booking,
             args=(None,),
         )
-    with about_image.container(border=True):
+    with about_image.container(border=True, key="about-photo"):
         st.image(
             BASE_DIR / "static" / "images" / "hero.jpg",
             width="stretch",
