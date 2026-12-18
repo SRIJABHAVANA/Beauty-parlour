@@ -35,9 +35,24 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(app.selectbox(key="booking_service").value, "Manicure")
 
+    def test_navigation_buttons_open_about_services_and_booking(self) -> None:
+        app = AppTest.from_file(str(APP_PATH)).run()
+
+        app.button(key="nav_about").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.button(key="about_book").label, "Book an appointment")
+
+        app.button(key="nav_services").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.button(key="book_manicure").label, "Book this service")
+
+        app.button(key="header_book").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="booking_service").label, "Service")
+
     def test_submitted_booking_is_persisted_and_confirmed(self) -> None:
         app = AppTest.from_file(str(APP_PATH)).run()
-        app.button(key="hero_book").click().run()
+        app.button(key="header_book").click().run()
         app.text_input(key="booking_name").set_value("Test Client")
         app.text_input(key="booking_phone").set_value("1234567890")
         app.text_input(key="booking_email").set_value("client@example.com")
