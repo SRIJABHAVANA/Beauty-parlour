@@ -130,7 +130,7 @@ if st.session_state["current_page"] == "Home":
                 "Find your feel-good moment at our salon."
             )
 
-        with hero_image:
+        with hero_image.container(border=True):
             st.image(
                 BASE_DIR / "static" / "images" / "hero.jpg",
                 width="stretch",
@@ -157,7 +157,7 @@ elif st.session_state["current_page"] == "About":
             on_click=open_booking,
             args=(None,),
         )
-    with about_image:
+    with about_image.container(border=True):
         st.image(
             BASE_DIR / "static" / "images" / "hero.jpg",
             width="stretch",
